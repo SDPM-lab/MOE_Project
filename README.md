@@ -45,6 +45,17 @@
 
 ## 重新產生
 
+### 環境需求
+
+本儲存庫沒有 `package.json`，需自行安裝下列工具：
+
+- Node.js 與 npm 套件 `docx`（`src/build_docx.js`、`src/docx_kit.js` 使用）
+- npm 套件 `playwright` 與其 Chromium（僅重新繪製圖 2–5 時需要，`src/figs/render.js` 使用）
+- LibreOffice（`soffice`，將 docx 轉成 PDF 以計算頁碼）
+- Python 3 與 `pdftotext`（poppler-utils；`src/update_toc_pages.py` 以它讀取 PDF 文字）
+
+### 步驟
+
 ```bash
 # 需安裝 docx（npm）；圖 2–5 另需 playwright（Chromium）
 node src/figs/render.js src/figs/fig2_org.html src/figs/fig3_map.html src/figs/fig4_fde.html src/figs/fig5_microsystem.html
